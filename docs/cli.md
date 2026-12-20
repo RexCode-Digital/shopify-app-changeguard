@@ -29,6 +29,8 @@ The repository includes a valid example baseline at [`docs/examples/changeguard-
 
 `baseline create` accepts a configuration pair, one Git-selected file, or `--all-configs`. It writes a versioned JSON file and will not overwrite an existing destination. Creation stops if any selected configuration could not be analysed. `baseline check` uses the same comparison options and adds `NEW`, `EXISTING`, and `RESOLVED` lifecycle metadata. The shorthand `--baseline FILE` on an existing comparison command also checks that baseline.
 
+A baseline is tied to its comparison kind: `configuration-pair`, `git-file`, or `git-all`. Create and check it with the same kind of comparison. A mismatch is an analysis error and exits with status 2.
+
 Baselines contain only a schema version, comparison kind, grouped finding fingerprints, rule IDs, safe repository-relative configuration paths, fields, risk levels, and duplicate counts. They omit commit IDs, timestamps, absolute paths, finding summaries, and raw configuration values. A renamed file is a new identity: findings at the old path resolve and findings at the new path are new. For an explicit before/after comparison outside the repository, pass `--config-path` with a repository-relative identity.
 
 The repository-wide mode discovers `shopify.app.toml` and named
