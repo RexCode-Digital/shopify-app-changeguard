@@ -18,7 +18,7 @@ The command reports supported semantic changes; it does not validate the complet
 To review every changed Shopify app configuration in a Git range, fetch the base branch and run:
 
 ```sh
-git fetch origin main
+git fetch origin
 npx changeguard --base-ref origin/main --head-ref HEAD --all-configs --fail-on unreviewed --fail-on-risk high
 ```
 
