@@ -22,7 +22,7 @@ git fetch origin main
 npx changeguard --base-ref origin/main --head-ref HEAD --all-configs --fail-on unreviewed --fail-on-risk high
 ```
 
-`--all-configs` reviews changed `shopify.app*.toml` files, including additions, deletions and renames. A single review is limited to 50 changed configuration files; use `--file shopify.app.toml` to target one file.
+`--all-configs` reviews changed `shopify.app*.toml` files, including additions, deletions and renames. A single review is limited to 50 changed configuration files; for one file, replace `--all-configs` with `--file shopify.app.toml`.
 
 `--fail-on unreviewed` fails with exit code 2 if a changed configuration cannot be analysed. `--fail-on-risk high` is an independent gate that fails with exit code 1 when a finding reaches high risk. The CLI defaults to `--fail-on never` and `--fail-on-risk none`, so a plain scan reports findings without failing for them.
 
