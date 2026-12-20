@@ -36,7 +36,7 @@ The Action reviews changed Shopify app TOML files and writes a job summary with 
 | Output | Meaning |
 | --- | --- |
 | `outcome` | `clean`, `findings` or `incomplete`. |
-| `finding_count` | Number of findings in the report. |
+| `finding_count` | Number of current findings in the report. |
 | `reviewed_file_count` / `unreviewed_count` | Counts of changed configuration files analysed or left unreviewed. |
 | `rule_ids` | Comma-separated stable rule IDs. |
 | `highest_severity` / `highest_risk` | Highest finding severity and risk level, or `none`. |
