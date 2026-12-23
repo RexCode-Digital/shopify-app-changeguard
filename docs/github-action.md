@@ -31,29 +31,22 @@ The full commit SHA pins the reviewed Action version. The Action is a committed 
 No Shopify credentials or npm installation are required in the
 consuming repository.
 
-The Action reviews changed Shopify app TOML files and writes a job summary
-containing counts, rule IDs, documentation links, and an explicit review
-status. It keeps TOML-derived text out of raw workflow-command output and
-exposes the structured report through outputs: `outcome`, `finding_count`,
-`reviewed_file_count`, `unreviewed_count`, `rule_ids`, `highest_severity`, and
-`highest_risk`, `risk_threshold_exceeded`, and `report`. Set `fail_on` to
-`never`, `review`, or `unreviewed`; the default fails only when review is
-incomplete. The optional `fail_on_risk` input accepts `none`, `low`, `medium`,
-or `high` and defaults to `none`. It adds an independent failure condition, so
-either policy can fail the job. `fail_on: never` retains its existing meaning;
-an incomplete result is exposed as `outcome: incomplete` even when the job is
-allowed to continue.
+The Action reviews changed Shopify app TOML files and writes a job summary with counts, rule IDs, documentation links and review status. It keeps TOML-derived text out of raw workflow-command output.
 
-Set `baseline_path` to a repository-relative versioned baseline JSON file to
-classify findings as `NEW`, `EXISTING`, or `RESOLVED`. Set `fail_on_new: true`
-to fail only on new findings. The existing `fail_on` and `fail_on_risk` policies
-remain independent and still apply to existing findings. The Action exposes
-`new_finding_count`, `existing_finding_count`, and `resolved_finding_count`
-when `baseline_path` or `fail_on_new` enables classification; these outputs
-are empty otherwise. With `fail_on_new: true` and no baseline file, all
-findings in the selected comparison are new. Missing or invalid baseline
-input fails the action. The Action reads the
-baseline and does not write or update it.
+| Output | Meaning |
+| --- | --- |
+| `outcome` | `clean`, `findings` or `incomplete`. |
+| `finding_count` | Number of current findings in the report. |
+| `reviewed_file_count` / `unreviewed_count` | Counts of changed configuration files analysed or left unreviewed. |
+| `rule_ids` | Comma-separated stable rule IDs. |
+| `highest_severity` / `highest_risk` | Highest finding severity and risk level, or `none`. |
+| `risk_threshold_exceeded` | Whether a finding reaches the configured risk threshold. |
+| `new_finding_count` / `existing_finding_count` / `resolved_finding_count` | Lifecycle counts when classification is enabled; empty otherwise. |
+| `report` | Structured JSON review report. |
+
+Set `fail_on` to `never`, `review` or `unreviewed`; the default fails only when review is incomplete. The optional `fail_on_risk` input accepts `none`, `low`, `medium` or `high` and defaults to `none`. It is independent of `fail_on`, so either policy can fail the job. With `fail_on: never`, an incomplete result is exposed as `outcome: incomplete` even when the job is allowed to continue.
+
+Set `baseline_path` to a repository-relative versioned baseline JSON file to classify findings as `NEW`, `EXISTING` or `RESOLVED`. Set `fail_on_new: true` to fail only on new findings. The existing `fail_on` and `fail_on_risk` policies still apply to existing findings. With `fail_on_new: true` and no baseline file, all findings in the selected comparison are new. A configured baseline must exist and be valid. The Action reads the baseline and does not write or update it.
 
 The pinned v0.7.0 release supports `fail_on_risk` and `risk_threshold_exceeded`.
 
